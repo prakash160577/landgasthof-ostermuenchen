@@ -162,6 +162,8 @@ a{color:var(--akzent)}
         <a href="../" id="lnkHomepage" style="flex:1;padding:8px 0">Homepage ansehen</a>
         <button id="btnAbmelden" class="leise" style="flex:0 0 auto">Abmelden</button>
       </div>
+      <button id="btnPinZeigen" class="leise" style="padding-left:0">PIN anzeigen</button>
+      <p class="hinweis versteckt" id="pinAnzeige" style="margin-top:0">Deine PIN: <strong id="pinWert" style="font-size:20px;letter-spacing:3px;color:var(--text)"></strong></p>
     </div>
   </section>
 </div>
@@ -295,6 +297,12 @@ a{color:var(--akzent)}
   $('pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnAnmelden').click(); });
   $('btnKontextWeg').onclick = function () { setzeKontext(''); entwurf = null; };
   $('btnAbmelden').onclick = function () { speichern('vw_pin', null); location.reload(); };
+  $('btnPinZeigen').onclick = function () {
+    var an = $('pinAnzeige').classList.contains('versteckt');
+    $('pinWert').textContent = an ? (pin || laden('vw_pin') || '–') : '';
+    zeige('pinAnzeige', an);
+    this.textContent = an ? 'PIN verbergen' : 'PIN anzeigen';
+  };
 
   function zeigeStatus(s) {
     if (!s) return;
